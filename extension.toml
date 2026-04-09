@@ -1,0 +1,36 @@
+id = "dotnet"
+name = ".NET"
+description = ".NET language support for C# and F# (OmniSharp, Roslyn, FsAutoComplete)"
+version = "0.1.0"
+schema_version = 1
+authors = []
+repository = ""
+
+[settings]
+fsac_custom_path = { type = "string", optional = true, description = "Custom path to fsautocomplete binary" }
+fsac_custom_arguments = { type = "array", items = "string", default = [], description = "Additional arguments for fsautocomplete" }
+
+[language_servers.omnisharp]
+name = "OmniSharp"
+language = "CSharp"
+
+[language_servers.roslyn]
+name = "Roslyn"
+language = "CSharp"
+
+[language_servers.fsautocomplete]
+name = "fsautocomplete"
+language = "FSharp"
+
+[grammars.c_sharp]
+repository = "https://github.com/tree-sitter/tree-sitter-c-sharp"
+commit = "485f0bae0274ac9114797fc10db6f7034e4086e3"
+
+[grammars.fsharp]
+repository = "https://github.com/ionide/tree-sitter-fsharp"
+commit = "c4347939b4fb439771dc2561a6923fba6a78251b"
+
+[[capabilities]]
+kind = "process:exec"
+command = "dotnet"
+args = ["*"]
