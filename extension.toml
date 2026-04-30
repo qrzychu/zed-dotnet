@@ -7,7 +7,8 @@ authors = []
 repository = ""
 
 [settings]
-fsac_custom_path = { type = "string", optional = true, description = "Custom path to fsautocomplete binary" }
+auto_update_lsp = { type = "boolean", default = false, description = "Automatically update language servers when a newer version is available" }
+fsac_custom_path = { type = "string", optional = true, description = "Custom path to fsautocomplete binary (path to the executable, not a DLL)" }
 fsac_custom_arguments = { type = "array", items = "string", default = [], description = "Additional arguments for fsautocomplete" }
 
 [language_servers.omnisharp]
@@ -26,11 +27,15 @@ language = "FSharp"
 repository = "https://github.com/tree-sitter/tree-sitter-c-sharp"
 commit = "485f0bae0274ac9114797fc10db6f7034e4086e3"
 
+[grammars.razor]
+repository = "https://github.com/tris203/tree-sitter-razor"
+commit = "fe46ce5ea7d844e53d59bc96f2175d33691c61c5"
+
 [grammars.fsharp]
 repository = "https://github.com/ionide/tree-sitter-fsharp"
 commit = "c4347939b4fb439771dc2561a6923fba6a78251b"
 
 [[capabilities]]
 kind = "process:exec"
-command = "dotnet"
-args = ["*"]
+command = "*"
+args = ["**"]
